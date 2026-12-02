@@ -45,7 +45,7 @@ class ProductTemplate(models.Model):
         ):
             partner = self.env.user.partner_id
             product_taxes = product_or_template.sudo().taxes_id._filter_taxes_by_company(website.company_id)
-            taxes = website.fiscal_position_id.map_tax(product_taxes)
+            taxes = website.fiscal_position_id.sudo().map_tax(product_taxes)
 
             combination_info.update(
                 {
