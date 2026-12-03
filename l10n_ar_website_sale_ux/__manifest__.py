@@ -20,7 +20,13 @@
 {
     "name": "l10n_ar Website Sale UX",
     "category": "Website/Website",
+<<<<<<< 3a1c6a50e9fb9abde7979c61fc6dd08ed72fe4d5
     "version": "19.0.1.3.0",
+||||||| 8216e67ea043bb00f54cb6b295df48a635244ca4
+    "version": "18.0.1.4.0",
+=======
+    "version": "18.0.1.5.0",
+>>>>>>> 733b814a5d0cbfed78b9d87a2a15a1958b9938c4
     "author": "ADHOC SA",
     "website": "www.adhoc.com.ar",
     "license": "AGPL-3",
