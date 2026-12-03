@@ -25,6 +25,8 @@ Website Sale UX
 #. Moves the badge-style product ribbon clear of the wishlist button on the shop tiles. Natively both are placed on the same top-right corner of the tile and the button, having no ribbon z-index to compete with, paints over the label and hides it.
 #. Shows the expand/collapse chevron next to the shop categories that have subcategories, on the desktop sidebar and on the mobile filters panel, when the "Collapse Category Recursive" option is enabled. Natively the chevron is hidden, so nothing tells the visitor that those categories can be expanded.
 #. Keeps the product description of the product page (website_description) within the site margins when it is loaded from the backend. Natively that block is full-width because the website Builder blocks bring their own container, so text or images saved from the backend form were rendered against the screen edges. Builder blocks are left as they are, including full-width sections with a background; when a description mixes both, the paragraphs, lists and other elements loaded from the backend get the margins and the Builder blocks keep their width.
+#. Skips visitor creation for bots on the recently viewed products route, which crawlers that run JS call on every product page.
+#. Odoo's bot detection (``ir.http.is_a_bot``) also matches the in-app browsers of Instagram, WhatsApp and Pinterest, used by real visitors, because their user agent carries the app name. This module stops treating those browsers as bots: a browser user agent (starting with ``Mozilla/``) is no longer a bot only because of the app name, while the link preview fetchers of those apps still are.
 
 Installation
 ============
