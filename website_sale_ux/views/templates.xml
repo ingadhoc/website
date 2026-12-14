@@ -14,4 +14,10 @@
             </p>
         </xpath>
     </template>
+    <template id="layout_head_cache_by_host" inherit_id="website.layout" name="Cache head by host">
+        <!-- The head renders the robots noindex meta from the request host, so the host must be in the cache key -->
+        <xpath expr="//head" position="attributes">
+            <attribute name="t-cache">(main_object, request.httprequest.url_root) if main_object and main_object._name == 'website.page' and not request.session.debug and not editable and not translatable else None</attribute>
+        </xpath>
+    </template>
 </odoo>
