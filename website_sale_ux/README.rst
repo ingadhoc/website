@@ -24,6 +24,7 @@ Website Sale UX
 #. Keeps the product description of the product page (website_description) within the site margins when it is loaded from the backend. Natively that block is full-width because the website Builder blocks bring their own container, so text or images saved from the backend form were rendered against the screen edges. Builder blocks are left as they are, including full-width sections with a background; when a description mixes both, the paragraphs, lists and other elements loaded from the backend get the margins and the Builder blocks keep their width.
 #. Skips visitor creation for bots on the recently viewed products route, which crawlers that run JS call on every product page.
 #. Odoo's bot detection (``ir.http.is_a_bot``) also matches the in-app browsers of Instagram, WhatsApp and Pinterest, used by real visitors, because their user agent carries the app name. This module stops treating those browsers as bots: a browser user agent (starting with ``Mozilla/``) is no longer a bot only because of the app name, while the link preview fetchers of those apps still are.
+#. Caches the ``<head>`` of website pages by host too. Natively the cache key does not include the host, so a visit by another domain of the database (like the SaaS one) caches the robots ``noindex`` meta, and the page is then served with it on the website's own domain until the cache is cleared.
 
 Installation
 ============
