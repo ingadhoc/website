@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="products_item" inherit_id="website_sale.products_item">
+        <xpath expr="//t[@name='product_base_price']" position="before">
+            <t t-set="packaging_uom" t-value="product._get_website_packaging_uom()"/>
+            <small t-if="packaging_uom" class="text-muted" t-out="packaging_uom.name"/>
+        </xpath>
+    </template>
+</odoo>
