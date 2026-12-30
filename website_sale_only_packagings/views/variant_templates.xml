@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="variants" inherit_id="website_sale.variants">
+        <xpath expr="//t[@t-set='is_main_uom']" position="attributes">
+            <attribute name="t-value">uom == (product._get_website_packaging_uom() or product.uom_id)</attribute>
+        </xpath>
+    </template>
+</odoo>
